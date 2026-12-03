@@ -3,10 +3,12 @@ session_start();
 
 require_once __DIR__ . "/../connect.php";
 require_once __DIR__ . "/../db_constants.php";
+require_once __DIR__ . "/../includes/user.php";
 
 $success = "";
 $errors = [];
 $screenName = "";
+$password = "";
 
 if (isset($_SESSION["userId"])){
     header("Location: ../index.php");
@@ -35,20 +37,18 @@ if ($screenName === "" || $password === ""){
     try {
         $conn = $cm->getConnection();
 
-         $stmt = $conn->prepare("SELECT user_id, screen_name, password FROM users
-                                    WHERE screen_name = :screen_name");
-            $stmt->execute(["screen_name" => $screenName]);
-            $user = $stmt->fetch();
+        $user = new User();
+        $loggedIn = $user->Login($conn, $screenName, $password);
 
             $cm->closeConnection();
 
-        if ($user && password_verify($password, $user["password"])) {
-            $_SESSION["userId"] = $user["user_id"];
-            $_SESSION["screenName"] = $user["screen_name"];
-            $_SESSION["loggedin"] = "true";
-            $_SESSION["firstName"] = $user['first_name'];
-            $_SESSION["lastName"] = $user['last_name'];
-            $_SESSION["profilePic"] = $user['profile_pic'];
+        if ($loggedIn) {
+            $_SESSION["userId"] = $user->getUserId();
+            $_SESSION["screenName"] = $user->getUserName();
+            $_SESSION["loggedIn"] = "true";
+            $_SESSION["firstName"] = $user->getFirstName();
+            $_SESSION["lastName"] = $user->getLastName();
+            $_SESSION["profilePic"] = $user->getProfImage();
 
 
             header("Location: ../index.php");

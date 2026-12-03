@@ -1,6 +1,3 @@
-<?php
-
-?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -63,8 +60,8 @@ Y Premium</a>
     </nav>
   </aside>
 
-  <main>
   <!--hardcoded placeholders for now -->
+  <main>
     <div class="post">
       <span>@parodyfan</span><br>
       Just joined Y! Where no one reads past the headline. #Yzone
