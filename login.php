@@ -1,3 +1,14 @@
+<?php session_start();
+  if (isset($_SESSION["loggedin"])) {
+    header("Location: index.php");
+  }
+  
+    if (isset($_GET["msg"])) {
+        $msg = $_GET["msg"];
+        echo "<script>alert('$msg');</script>";
+    }
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>

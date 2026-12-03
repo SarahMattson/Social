@@ -1,3 +1,9 @@
+<?php
+session_start();
+$errors = $_SESSION["errors"] ?? [];
+unset($_SESSION["errors"]);
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,6 +22,15 @@
     
   <div class="signup-card">
     <h1>Create Your <img alt="Y Logo" src="img/y_logo.png" class="loginlogo"> * Account</h1>
+    
+    <?php if (!empty($errors)): ?>
+      <div class="alert alert-danger">
+        <?php foreach ($errors as $error): ?>
+      <div><?= htmlspecialchars($error) ?></div>
+    <?php endforeach; ?>
+  </div>
+<?php endif; ?>
+
     <form action="proc/Signup_proc.php" method="POST">
       <div class="row">
         <div class="col-md-6">
