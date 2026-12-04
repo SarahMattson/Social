@@ -34,6 +34,7 @@ class User
     ) {
         $this->UserId = $UserId;
         $this->UserName = $UserName;
+        $this->Password = $Password;
         $this->FirstName = $FirstName;
         $this->LastName = $LastName;
         $this->Address = $Address;
@@ -193,5 +194,26 @@ class User
                 return true;
         }
         return false;
+    }
+
+    public function Signup (PDO $conn): bool {
+        $rawPassword = $this->getPassword() ?? "";
+        $hashedPassword = password_hash($rawPassword, PASSWORD_DEFAULT);
+
+        $stmt = $conn->prepare("INSERT INTO 
+            users (first_name, last_name, screen_name, password, address, province, postal_code, contact_number, email, location) 
+            VALUES (:first, :last, :screen_name, :password, :address, :province, :postal_code, :contact_number, :email, :location)");
+        return $stmt->execute([
+            "first" => $this->getFirstName(),
+            "last" => $this->getLastName(),
+            "screen_name" => $this->getUserName(),
+            "password" => $hashedPassword,
+            "address" => $this->getAddress(),
+            "province" => $this->getProvince(),
+            "postal_code" => $this->getPostalCode(),
+            "contact_number" => $this->getPhoneNumber(),
+            "email" => $this->getEmail(),
+            "location" => $this->getLocation()
+    ]);
     }
 }

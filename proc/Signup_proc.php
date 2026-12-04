@@ -9,6 +9,7 @@ session_start();
 
 require_once __DIR__ . "/../db_constants.php";
 require_once __DIR__ . "/../connect.php";
+require_once __DIR__ . "/../includes/user.php";
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST"){
     header("Location: ../Signup.php");
@@ -117,24 +118,19 @@ try {
         exit;
     }
 
-    $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+    $user = new User();
+    $user->setUserName($screenName);
+    $user->setFirstName($first);
+    $user->setLastName($last);
+    $user->setPassword($password);
+    $user->setAddress($address);
+    $user->setProvince($province);
+    $user->setPostalCode($postalCode);
+    $user->setPhoneNumber($contactNumber);
+    $user->setEmail($email);
+    $user->setLocation($location);
 
-    $stmt = $conn->prepare("INSERT INTO 
-        users (first_name, last_name, screen_name, password, address, province, postal_code, contact_number, email, location) 
-        VALUES (:first, :last, :screen_name, :password, :address, :province, :postal_code, :contact_number, :email, :location)");
-    $stmt->execute([
-        "first" => $first,
-        "last" => $last,
-        "screen_name" => $screenName,
-        "password" => $hashedPassword,
-        "address" => $address,
-        "province" => $province,
-        "postal_code" => $postalCode,
-        "contact_number" => $contactNumber,
-        "email" => $email,
-        "location" => $location
-    ]);
-
+    $userCreated = $user->Signup($conn);
     $cm->closeConnection();
 
     $_SESSION["success"] = "Account created! You can now log in.";
