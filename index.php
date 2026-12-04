@@ -90,7 +90,7 @@ Y Premium</a>
     $cm = new ConnectionManager(
       DatabaseConstants::$MYSQL_CONNECTION_STRING,
       DatabaseConstants::$MYSQL_USERNAME,
-     DatabaseConstants::$MYSQL_PASSWORD
+      DatabaseConstants::$MYSQL_PASSWORD
     );
     $conn = $cm->getConnection();
     $stmt = $conn->prepare("SELECT user_id, first_name, last_name, profile_pic FROM users ORDER BY RAND() LIMIT 3");
@@ -110,7 +110,7 @@ Y Premium</a>
         <?php foreach ($users as $user): ?>
           <li>
             <img src="img/profilepics/ElonSilouette.jpg" class="profilepic">
-            <a href="proc/follow_proc.php?user_id=<?php echo (int) $user["user_id"]; ?>">
+            <a href="proc/follow_proc.php?user_id=<?php echo (int) $user["user_id"];?>">
             <?php echo htmlspecialchars($user["first_name"] . " " . $user["last_name"]); ?>
             </a>
           </li>
