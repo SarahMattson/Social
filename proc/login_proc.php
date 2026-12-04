@@ -50,7 +50,6 @@ if ($screenName === "" || $password === ""){
             $_SESSION["lastName"] = $user->getLastName();
             $_SESSION["profilePic"] = $user->getProfImage();
 
-
             header("Location: ../index.php");
             exit;
         }

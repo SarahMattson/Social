@@ -75,16 +75,48 @@ Y Premium</a>
       Am considering rebranding Y to ∞ and removing all vowels.
     </div>
   </main>
+
+
+<!-- I struggled with this. I'm missing proper restrictions, but there are some random users. I will come back if I have time :) -->
+  
+  <?php
+  require_once __DIR__ . "/connect.php";
+  require_once __DIR__ . "/db_constants.php";
+  require_once __DIR__ . "/includes/user.php";
+
+  $users = [];
+
+  try {
+    $cm = new ConnectionManager(
+      DatabaseConstants::$MYSQL_CONNECTION_STRING,
+      DatabaseConstants::$MYSQL_USERNAME,
+     DatabaseConstants::$MYSQL_PASSWORD
+    );
+    $conn = $cm->getConnection();
+    $stmt = $conn->prepare("SELECT user_id, first_name, last_name, profile_pic FROM users ORDER BY RAND() LIMIT 3");
+    $stmt->execute();
+    $users = $stmt->fetchAll();
+    $cm->closeConnection();
+  } catch (PDOException $e) {
+    echo "<p class='text-danger'>Query error: " . htmlspecialchars($e->getMessage()) . "</p>";
+  }
+  ?>
+
  <aside class="rightbar">
       <!-- Right sidebar content -->
       <input type="text" class="form-control mb-3" placeholder="Search Y">
       <h5>Who to Troll</h5>
       <ul>
-        <li><img src="img/profilepics/ElonSilouette.jpg" class="profilepic">&nbsp;<a href="proc/follow_proc.php?user_id=1">Elon Musk</a></li>
-        <li><img src="img/profilepics/ElonSilouette.jpg" class="profilepic">&nbsp;<a href="proc/follow_proc.php?user_id=2">Will Smith</a></li>
-        <li><img src="img/profilepics/ElonSilouette.jpg" class="profilepic">&nbsp;<a href="proc/follow_proc.php?user_id=3">Chris Hadfield</a></li>
-      </ul>
-    </aside>
+        <?php foreach ($users as $user): ?>
+          <li>
+            <img src="img/profilepics/ElonSilouette.jpg" class="profilepic">
+            <a href="proc/follow_proc.php?user_id=<?php echo (int) $user["user_id"]; ?>">
+            <?php echo htmlspecialchars($user["first_name"] . " " . $user["last_name"]); ?>
+            </a>
+          </li>
+        <?php endforeach; ?>
+      </ul>  
+  </aside>
 </div>
 
 <!--Bootstrap "New Post" modal-->
